@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+  <Commands package="guidSsmsAiChatPackage">
+    <Groups>
+      <Group guid="guidSsmsAiChatPackageCmdSet" id="MyMenuGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+    </Groups>
+    <Buttons>
+      <Button guid="guidSsmsAiChatPackageCmdSet" id="OpenChatCommand" priority="0x0100" type="Button">
+        <Parent guid="guidSsmsAiChatPackageCmdSet" id="MyMenuGroup" />
+        <Strings>
+          <ButtonText>SSMS AI Chat</ButtonText>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+  <Symbols>
+    <GuidSymbol name="guidSsmsAiChatPackage" value="{7be2c2c7-6a96-4d87-88d4-2b4cb23a4871}" />
+    <GuidSymbol name="guidSsmsAiChatPackageCmdSet" value="{f99fbb74-373b-4af9-a313-1441ee62a17d}">
+      <IDSymbol name="MyMenuGroup" value="0x1020" />
+      <IDSymbol name="OpenChatCommand" value="0x0100" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

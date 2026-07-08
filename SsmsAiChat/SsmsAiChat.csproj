@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>SsmsAiChat</RootNamespace>
+    <AssemblyName>SsmsAiChat</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
+    <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
+    <RegisterWithCodebase>true</RegisterWithCodebase>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj\**;bin\**;.codex-build\**</DefaultItemExcludes>
+    <FileManifest>obj\$(Configuration)\$(TargetFramework)\files.json</FileManifest>
+    <TemplateFileManifest>obj\$(Configuration)\$(TargetFramework)\templateFiles.json</TemplateFileManifest>
+    <ResourceManifest>obj\$(Configuration)\$(TargetFramework)\resources.json</ResourceManifest>
+    <CtoFileManifest>obj\$(Configuration)\$(TargetFramework)\ctoFiles.json</CtoFileManifest>
+    <CtoCacheFile>obj\$(Configuration)\$(TargetFramework)\mergeCto.cache</CtoCacheFile>
+    <CreateTemplateManifestsCacheFile>obj\$(Configuration)\$(TargetFramework)\createTemplateManifests.cache</CreateTemplateManifestsCacheFile>
+    <TemplateOutputDirectory>obj\$(Configuration)\$(TargetFramework)\</TemplateOutputDirectory>
+    <CreatePkgDefAssemblyToProcess>bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).dll</CreatePkgDefAssemblyToProcess>
+    <TargetVsixContainerName>$(AssemblyName).vsix</TargetVsixContainerName>
+    <TargetVsixContainer>bin\$(Configuration)\$(TargetFramework)\$(TargetVsixContainerName)</TargetVsixContainer>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.12.2069" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.12.40392" ExcludeAssets="runtime" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Design" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <VSCTCompile Include="SsmsAiChatPackage.vsct" />
+    <VSIXSourceItem Include="bin\$(Configuration)\$(TargetFramework)\Newtonsoft.Json.dll" Condition="Exists('bin\$(Configuration)\$(TargetFramework)\Newtonsoft.Json.dll')" />
+    <None Include="source.extension.vsixmanifest">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <Import Project="$(PkgMicrosoft_VSSDK_BuildTools)\tools\vssdk\Microsoft.VsSDK.targets" Condition="'$(PkgMicrosoft_VSSDK_BuildTools)' != '' and Exists('$(PkgMicrosoft_VSSDK_BuildTools)\tools\vssdk\Microsoft.VsSDK.targets')" />
+  <Target Name="BuildVsixAfterBuild" AfterTargets="Build" DependsOnTargets="GeneratePkgDef;CreateVsixContainer" Condition="'$(DesignTimeBuild)' != 'true'" />
+</Project>
