@@ -33,3 +33,9 @@ Set:
 ## Notes
 
 This starter does not yet read the selected SQL text from the SSMS editor. That is the next integration step via DTE/IVsTextView.
+
+How to Install (Powershell):
+& "C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\VSIXInstaller.exe" "C:\<ProjectPath>\SsmsAiChat\bin\Release\net472\SsmsAiChat.vsix"
+
+How to Uninstall (Powershell):
+& "C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\VSIXInstaller.exe" /quiet /uninstall:SsmsAiChat.0a6c7c31-2d9f-4a41-9f0d-cc0d0efb7401
